@@ -1,0 +1,27 @@
+# Cryptographic Keys (NEVER commit private keys)
+*.pem
+*.key
+keys/
+
+# Pipeline runtime directories
+untrusted_in/
+temp/
+trusted_out/
+quarantine/
+admin_vault/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+dist/
+build/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

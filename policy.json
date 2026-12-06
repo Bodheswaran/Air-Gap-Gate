@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0",
+  "policy_id": "airgap-gate-default-v1",
+  "fail_closed": true,
+  "tiers": {
+    "tier1_cdr_and_sign": [
+      ".pdf",
+      ".png",
+      ".jpg",
+      ".jpeg",
+      ".docx",
+      ".xlsx",
+      ".pptx"
+    ],
+    "tier2_inspect_and_sign": [
+      ".txt",
+      ".csv",
+      ".json",
+      ".xml",
+      ".zip"
+    ],
+    "tier3_auto_quarantine": [
+      ".exe",
+      ".dll",
+      ".bat",
+      ".ps1",
+      ".vbs",
+      ".js",
+      ".lnk",
+      ".iso",
+      ".scr"
+    ]
+  },
+  "limits": {
+    "tier1_max_bytes": 52428800,
+    "stream_threshold_bytes": 52428800,
+    "stream_chunk_bytes": 65536,
+    "cdr_timeout_seconds": 15,
+    "max_image_pixels": 25000000,
+    "zip_max_compressed_bytes": 104857600,
+    "zip_max_uncompressed_bytes": 524288000,
+    "zip_max_nesting_depth": 3,
+    "max_entropy_threshold": 7.95
+  },
+  "cdr": {
+    "pdf_strict_flatten": false,
+    "archive_original_in_vault": true
+  },
+  "ingestion": {
+    "ignore_extensions": [
+      ".crdownload",
+      ".part",
+      ".tmp",
+      ".download"
+    ],
+    "debounce_seconds": 0.5,
+    "lock_retry_attempts": 10,
+    "lock_retry_interval_seconds": 0.3,
+    "worker_threads": 4
+  },
+  "scaling": {
+    "max_workers": 4,
+    "max_queue_size": 100,
+    "max_quarantine_mb": 500,
+    "max_ingress_mb": 1000
+  },
+  "ingress_channels": [
+    {
+      "name": "default",
+      "in_dir": "untrusted_in",
+      "out_dir": "trusted_out",
+      "strict_flatten": false,
+      "max_file_size_mb": 50,
+      "enabled": true
+    }
+  ],
+  "workstation_mode": {
+    "enabled": false,
+    "auto_detect_downloads": true,
+    "require_motw": true,
+    "only_supported_types": true,
+    "verified_output_in_downloads": true
+  },
+  "yara": {
+    "rules_path": "rules/gate_rules.yar",
+    "quarantine_on_match": true
+  }
+}
